@@ -1,0 +1,52 @@
+
+=== Clustal Omega Default ===
+Lunghezza: 695
+Colonne completamente conservate: 115
+Conservazione: 16.55%
+Colonne con gap: 234
+Gap totali: 564
+  sp|G5EFT5|HSF1_CAEEL: 24 gap
+  sp|P38529|HSF1_CHICK: 204 gap
+  sp|Q00613|HSF1_HUMAN: 166 gap
+  sp|P38532|HSF1_MOUSE: 170 gap
+
+=== Clustal Omega HMM3 ===
+Lunghezza: 692
+Colonne completamente conservate: 114
+Conservazione: 16.47%
+Colonne con gap: 228
+Gap totali: 552
+  sp|G5EFT5|HSF1_CAEEL: 21 gap
+  sp|P38529|HSF1_CHICK: 201 gap
+  sp|Q00613|HSF1_HUMAN: 163 gap
+  sp|P38532|HSF1_MOUSE: 167 gap
+
+=== ClustalW ===
+Lunghezza: 671
+Colonne completamente conservate: 116
+Conservazione: 17.29%
+Colonne con gap: 186
+Gap totali: 468
+  sp|Q00613|HSF1_HUMAN: 142 gap
+  sp|P38532|HSF1_MOUSE: 146 gap
+  sp|P38529|HSF1_CHICK: 180 gap
+  sp|G5EFT5|HSF1_CAEEL: 0 gap
+Lunghezza consenso: 671
+Occorrenze X: 402
+Percentuale X: 59.91%
+Codici ambigui B/J/Z: 15
+
+=== MUSCLE ===
+Lunghezza: 684
+Colonne completamente conservate: 123
+Conservazione: 17.98%
+Colonne con gap: 215
+Gap totali: 520
+  sp|G5EFT5|HSF1_CAEEL: 13 gap
+  sp|P38529|HSF1_CHICK: 193 gap
+  sp|Q00613|HSF1_HUMAN: 155 gap
+  sp|P38532|HSF1_MOUSE: 159 gap
+Lunghezza consenso: 684
+Occorrenze X: 389
+Percentuale X: 56.87%
+Codici ambigui B/J/Z: 17
