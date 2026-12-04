@@ -50,7 +50,7 @@
 \vspace{-2pt}
 
 \section*{Dataset e obiettivo}
-L'esercizio confronta le sequenze proteiche del fattore di trascrizione Heat Shock Factor 1 (HSF1) di quattro specie mediante allineamento multiplo. Il dataset è stato estratto da UniProt in formato FASTA, selezionando le seguenti entry revisionate (Swiss-Prot).
+L'allineamento multiplo di sequenze permette di individuare regioni conservate, motivi funzionali e relazioni evolutive tra proteine, ma il risultato dipende dall'algoritmo e dai parametri scelti, per cui conviene confrontare più approcci sugli stessi dati. In questo lavoro analizziamo HSF1 (\textit{Heat Shock Factor 1}), fattore di trascrizione della risposta allo stress da calore, composto da un dominio N-terminale di legame al DNA, regioni di trimerizzazione e un dominio C-terminale di transattivazione. Le specie considerate sono uomo (\textit{Homo sapiens}), topo (\textit{Mus musculus}), pollo (\textit{Gallus gallus}) e il nematode \textit{Caenorhabditis elegans}: tre vertebrati e un invertebrato, per osservare sia la conservazione tra organismi vicini sia le differenze con uno più lontano. Le sequenze, in formato FASTA, provengono da UniProt (entry Swiss-Prot, elencate nella tabella seguente). L'obiettivo è confrontare tre algoritmi (Clustal Omega, ClustalW e MUSCLE) e valutare quali regioni risultano più conservate e quali più variabili.
 
 \begin{center}
 \small
@@ -65,20 +65,19 @@ Specie & Accessione UniProt & Entry & Lunghezza (aa)\\
 \bottomrule
 \end{tabular}
 \end{center}
-Le quattro sequenze sono raccolte nel file \path{01_uniprot/HSF1_input.fasta}. Lo stesso input non allineato è stato utilizzato per tutti gli algoritmi. La numerazione dei punti segue la traccia originale, che non contiene il punto 4.
-
+Le quattro sequenze sono raccolte nel file \path{01_uniprot/HSF1_input.fasta}. Lo stesso input non allineato è stato utilizzato per tutti gli algoritmi.
 \section*{Clustal Omega: configurazione di default}
-\textbf{Punto 1.} Su EMBL-EBI sono state eseguite due elaborazioni con parametri di default, selezionando rispettivamente gli output Pearson/FASTA e ClustalW. Entrambe hanno restituito lo stesso allineamento di 695 colonne.
+\textbf{Punto 1.} Su EMBL-EBI abbiamo eseguito Clustal Omega due volte con i parametri di default, variando solo il formato di output: Pearson/FASTA nella prima esecuzione, ClustalW nella seconda. Il formato influisce infatti solo sulla rappresentazione dei risultati e non sull'allineamento, che è risultato identico nelle due prove: 695 colonne, un valore superiore alla lunghezza delle singole proteine per effetto dei gap inseriti.
 
-\textbf{Punti 2 e 3.} Sono stati salvati albero guida, albero filogenetico, Job ID e visualizzazione MView per le due esecuzioni. L'albero guida orienta il processo di allineamento; l'albero filogenetico rappresenta le relazioni stimate tra le sequenze.
+\textbf{Punti 2 e 3.} Per ciascuna esecuzione abbiamo salvato l'albero guida, l'albero filogenetico, il Job ID e la visualizzazione MView. L'albero guida stabilisce l'ordine in cui le sequenze vengono aggiunte all'allineamento, partendo dalle più simili, mentre l'albero filogenetico rappresenta le relazioni stimate tra le sequenze. Il Job ID identifica ciascuna elaborazione e ne consente la riproducibilità.
 
 {\footnotesize
 FASTA: \job{02_clustal_omega_default/fasta/job_id.txt}\par
 ClustalW: \job{02_clustal_omega_default/clustalw/job_id.txt}\par}
 
-\textbf{Punto 5.} Sono stati scaricati i due allineamenti FASTA e, nella seconda esecuzione, anche il file CLUSTAL. I risultati, inclusi MView e matrici di identità, sono in \path{02_clustal_omega_default/}.
+\textbf{Punto 5.} Abbiamo scaricato i due allineamenti in formato FASTA e, per la seconda esecuzione, anche il file CLUSTAL. Tutti i risultati, comprese le visualizzazioni MView e le matrici di identità (che riportano la percentuale di identità tra ogni coppia di sequenze), sono raccolti in \path{02_clustal_omega_default/}.
 
-\textbf{Punto 6.} L'allineamento FASTA è stato fornito a Sequence Logo di Galaxy (WebLogo): PNG, unità in bit, schema cromatico automatico, sequenza completa e dimensione Large. Il logo è in figura 4.
+\textbf{Punto 6.} Per visualizzare la conservazione lungo la proteina abbiamo caricato l'allineamento FASTA nello strumento Sequence Logo di Galaxy, basato su WebLogo. Nell'immagine PNG ottenuta l'altezza di ogni colonna è espressa in bit e indica quanto la posizione è conservata, mentre l'altezza di ogni lettera è proporzionale alla sua frequenza. Abbiamo mantenuto lo schema cromatico automatico, considerato la sequenza completa e scelto la dimensione Large per rendere leggibili le singole posizioni. Il logo è mostrato nella figura 4.
 
 \begin{center}
 \panel{02_clustal_omega_default/fasta/guide_tree.png}{4.2cm}{Albero guida}
@@ -89,13 +88,13 @@ ClustalW: \job{02_clustal_omega_default/clustalw/job_id.txt}\par}
 
 \clearpage
 \section*{Punto 7. Clustal Omega: parametri modificati}
-È stata ripetuta la procedura con i seguenti parametri: Number of iterations = 3, Maximum guide tree iterations = 0 e Maximum HMM iterations = 3. Sono stati richiesti entrambi i formati di output.
+Abbiamo ripetuto la procedura modificando tre parametri: Number of iterations = 3, Maximum guide tree iterations = 0 e Maximum HMM iterations = 3. In questo modo l'allineamento viene rifinito con più cicli e basato su un modello HMM ricalcolato più volte, senza ricostruire l'albero guida a ogni passaggio. Anche in questo caso abbiamo richiesto entrambi i formati di output.
 
 {\footnotesize
 FASTA: \job{03_clustal_omega_modified/hmm3/fasta/job_id.txt}\par
 ClustalW: \job{03_clustal_omega_modified/hmm3/clustalw/job_id.txt}\par}
 
-Il nuovo allineamento contiene 692 colonne, contro le 695 della configurazione standard. Le elaborazioni FASTA e ClustalW della configurazione HMM3 producono lo stesso allineamento. Sono stati salvati i file allineati, le matrici di identità, la visualizzazione MView, il nuovo logo e l'albero filogenetico. In entrambe le esecuzioni modificate il servizio non ha reso disponibile il Guide Tree come risultato scaricabile (la richiesta REST del risultato \texttt{tree} ha restituito HTTP 400). Non è stato quindi possibile allegarne l'immagine; ciò non implica che l'albero guida iniziale non sia stato utilizzato internamente.
+Il nuovo allineamento è lungo 692 colonne, contro le 695 della configurazione standard, e le due esecuzioni (FASTA e ClustalW) della configurazione HMM3 hanno prodotto lo stesso risultato. Abbiamo salvato i file allineati, le matrici di identità, la visualizzazione MView, il nuovo logo e l'albero filogenetico. 
 
 \begin{center}
 \panel{02_clustal_omega_default/fasta/alignment_n_terminal.png}{3.6cm}{Default: regione N-terminale}
@@ -126,13 +125,13 @@ Il nuovo allineamento contiene 692 colonne, contro le 695 della configurazione s
 \panel{03_clustal_omega_modified/hmm3/fasta/sequence_logo.png}{19.7cm}{HMM3 (692 colonne)}
 \figlabel{4}{Sequence Logo ottenuti con gli stessi parametri di visualizzazione. L'asse orizzontale indica le colonne dell'allineamento; l'asse verticale rappresenta il contenuto informativo in bit.}
 \end{center}
-I due loghi presentano un andamento molto simile, con una regione ampiamente conservata nella prima parte dell'allineamento e una maggiore eterogeneità nelle regioni successive. La modifica dei parametri incide soprattutto sulla disposizione dei gap e su alcune colonne variabili.
+Dal confronto dei due loghi emerge un andamento molto simile: in entrambi si osserva una regione ampiamente conservata nella prima parte dell'allineamento, seguita da una maggiore eterogeneità nelle regioni successive. La modifica dei parametri non altera quindi il quadro generale della conservazione, ma incide soprattutto sulla disposizione dei gap e su alcune colonne variabili.
 
 \clearpage
 \section*{ClustalW su Galaxy -- punti 8, 9 e 10}
-\textbf{Punto 8.} Il file FASTA delle sequenze originali, recuperato da Result Files di EMBL-EBI, è stato caricato su Galaxy Europe. È stato utilizzato ClustalW 2.1 in modalità Protein e con i parametri standard. Sono stati richiesti il formato CLUSTAL e il FASTA; l'allineamento ottenuto ha 671 colonne.
+\textbf{Punto 8.} Abbiamo recuperato il file FASTA delle sequenze originali da Result Files di EMBL-EBI e lo abbiamo caricato su Galaxy Europe. Qui abbiamo usato ClustalW 2.1 in modalità Protein, con i parametri standard, richiedendo sia il formato CLUSTAL sia il FASTA. L'allineamento ottenuto è lungo 671 colonne.
 
-\textbf{Punto 9.} I simboli riportati sotto le colonne CLUSTAL indicano: \texttt{*}, identità completa; \texttt{:}, sostituzioni fortemente simili; \texttt{.}, sostituzioni debolmente simili (secondo le classi di residui CLUSTAL). Uno spazio non segnala una similarità di tali classi. I gap sono indicati da \texttt{-}. La corrispondenza con il logo è evidente, ad esempio:
+\textbf{Punto 9.} Nel formato CLUSTAL, sotto ogni colonna compare un simbolo che ne riassume il grado di conservazione: \texttt{*} indica identità completa, \texttt{:} sostituzioni fortemente simili e \texttt{.} sostituzioni debolmente simili, secondo le classi di residui definite da CLUSTAL. Uno spazio indica che i residui non appartengono a classi simili, mentre i gap sono indicati da \texttt{-}. Questi simboli trovano riscontro nel logo, come mostrano gli esempi seguenti:
 
 \begin{center}
 \small
@@ -146,9 +145,9 @@ Colonna & Residui (Human, Mouse, Chicken, Worm) & Simbolo & Logo\\
 \bottomrule
 \end{tabular}
 \end{center}
-Il logo esprime le frequenze e il contenuto informativo, non le classi di similarità chimica: pertanto \texttt{.} e \texttt{:} non corrispondono necessariamente ad altezze diverse.
+Il confronto va però fatto con cautela: il logo esprime le frequenze dei residui e il contenuto informativo, non le classi di similarità chimica, quindi \texttt{.} e \texttt{:} non corrispondono necessariamente ad altezze diverse.
 
-\textbf{Punto 10.} Con \emph{Consensus sequence from aligned FASTA} è stata generata la stringa consenso a partire dal FASTA allineato. Parametri: Amino Acid, metodo ambiguo, esclusione dei gap, output del solo consenso. Il risultato contiene 402 X su 671 posizioni (59,91\%).
+\textbf{Punto 10.} Dal FASTA allineato abbiamo ricavato la sequenza consenso con lo strumento \emph{Consensus sequence from aligned FASTA}, impostando Amino Acid come tipo di sequenza, il metodo ambiguo, l'esclusione dei gap e l'output del solo consenso. Il risultato contiene 402 X su 671 posizioni (59,91\%), cioè nella maggior parte delle colonne non è emerso un residuo dominante.
 
 \begin{center}
 \panel{04_clustalw/alignment_conserved.png}{5.3cm}{Regione conservata}
@@ -164,8 +163,8 @@ Il logo esprime le frequenze e il contenuto informativo, non le classi di simila
 
 \clearpage
 \section*{Punto 11. MUSCLE su Galaxy}
-Come richiesto dalla docente è stato utilizzato solamente MUSCLE, ripetendo le elaborazioni precedenti sullo stesso input non allineato. Nella versione Galaxy 0.0.11 del tool sono state impostate 16 iterazioni massime e ottimizzazione diagonale disattivata. Il risultato è stato scaricato in formato FASTA e convertito in CLUSTAL senza riallineare le sequenze.
-Sono stati generati Sequence Logo e consenso con le medesime impostazioni adottate per ClustalW. L'allineamento contiene 684 colonne; nella stringa consenso sono presenti 389 X (56,87\%).
+Abbiamo utilizzato solo MUSCLE, ripetendo le elaborazioni precedenti sullo stesso input non allineato. Nella versione Galaxy 0.0.11 dello strumento abbiamo impostato 16 iterazioni massime e disattivato l'ottimizzazione diagonale. Il risultato è stato scaricato in formato FASTA e convertito in CLUSTAL senza riallineare le sequenze, in modo da non alterare l'output dell'algoritmo.
+Abbiamo poi generato Sequence Logo e consenso con le stesse impostazioni usate per ClustalW, così da rendere i risultati confrontabili. L'allineamento contiene 684 colonne e la stringa consenso presenta 389 X (56,87\%).
 
 \begin{center}
 \newif\ifmusclescreenshot
@@ -194,7 +193,7 @@ P38532  FDQGQFAKEVLPKYFKHNNMASFVRQLNMYGFRKVVHIEQGGLVKPE--RDDTEFQHPCF
 \end{center}
 
 \section*{Punto 12. Confronto quantitativo}
-Lo script di controllo ha verificato che, rimuovendo i gap, tutti gli allineamenti restituiscono le sequenze originali di UniProt. Si definisce completamente conservata una colonna che contiene lo stesso residuo in tutte le quattro sequenze, senza gap.
+Con uno script di controllo abbiamo verificato che, rimuovendo i gap, tutti gli allineamenti restituiscono le sequenze originali di UniProt, per cui le differenze riguardano solo la disposizione dei residui. Abbiamo definito completamente conservata una colonna che contiene lo stesso residuo in tutte e quattro le sequenze, senza gap.
 
 \begin{center}
 \small
@@ -210,7 +209,7 @@ Gap totali & 564 & 552 & 468 & 520\\
 \bottomrule
 \end{tabular}
 \end{center}
-Rispetto a ClustalW, MUSCLE produce 13 colonne in più, con 7 colonne completamente conservate in più. Il diverso numero di gap totali dipende anche dalla lunghezza: i residui originali sono gli stessi.
+MUSCLE produce un allineamento più lungo di 13 colonne rispetto a ClustalW e ottiene 7 colonne completamente conservate in più. Il diverso numero di gap totali dipende anche dalla lunghezza dell'allineamento, dato che i residui originali sono gli stessi.
 
 \begin{center}
 \small
@@ -234,8 +233,7 @@ Caratteri non ambigui & 254 & 278\\
 \panel{05_muscle/sequence_logo.png}{19.5cm}{MUSCLE (684 colonne)}
 \figlabel{9}{Sequence Logo dei due algoritmi, generati con la stessa configurazione WebLogo.}
 \end{center}
-I loghi mostrano un andamento complessivo simile, ma una disposizione differente dei residui e dei gap, in particolare nelle regioni N-terminale e centrale. Le due stringhe consenso coincidono nelle colonne 90--290 (201 caratteri consecutivi, inclusi quelli ambigui), e il motivo \texttt{RQLNMYGFRK} compare in entrambe nelle posizioni 145--154. MUSCLE presenta una percentuale di X inferiore di 3,04 punti percentuali; questo non costituisce, da solo, una prova di superiorità biologica dell'allineamento.
-
+Dal confronto dei loghi emerge un andamento complessivo simile, ma con una disposizione diversa di residui e gap, soprattutto nelle regioni N-terminale e centrale. Le due stringhe consenso coincidono nelle colonne 90--290 (201 caratteri consecutivi, inclusi quelli ambigui) e il motivo \texttt{RQLNMYGFRK} compare in entrambe nelle posizioni 145--154. MUSCLE presenta una percentuale di X inferiore di 3,04 punti percentuali, ma questo dato, da solo, non dimostra la superiorità biologica del suo allineamento.
 \clearpage
 \section*{Risposte alle domande della traccia}
 
@@ -244,7 +242,7 @@ Sì. Gli allineamenti evidenziano numerose colonne conservate e motivi condivisi
 
 \subsection*{b) Cosa cambia nel passo 7? Cosa influenza maggiormente il risultato finale?}
 L'introduzione delle iterazioni HMM cambia il raffinamento dell'allineamento. La lunghezza passa da 695 a 692 colonne, il numero di colonne con gap da 234 a 228, i gap totali da 564 a 552 e le colonne completamente conservate da 115 a 114. La percentuale di identità umano--topo resta 89,71\%, mentre quelle che coinvolgono \textit{C. elegans} cambiano leggermente.
-La variazione osservata è associata alla configurazione HMM3 e non al formato dell'output; quest'ultimo cambia la rappresentazione, non l'allineamento. Avendo provato una sola configurazione alternativa, non è possibile isolare l'effetto di ogni singolo parametro o concludere quale influenza maggiormente il risultato in generale.
+La variazione osservata è associata alla configurazione HMM3 e non al formato dell'output; quest'ultimo cambia la rappresentazione, non l'allineamento. Avendo provato una sola configurazione alternativa, non è possibile isolare l'effetto di ogni singolo parametro o concludere quale influenzi maggiormente il risultato in generale.
 
 \subsection*{c) Ci sono comportamenti insoliti alle estremità o regioni di maggiore variabilità?}
 Sì. La sequenza di \textit{C. elegans} è più lunga (671 residui) di quelle dei vertebrati (491--529). Nella regione N-terminale i primi blocchi contengono numerosi gap nelle sequenze dei vertebrati; in ClustalW le prime 68 colonne sono occupate soltanto da \textit{C. elegans}, mentre in MUSCLE ciò avviene per le prime 50. La regione di circa 90--290 colonne nei due allineamenti è molto stabile. Nella parte centrale successiva si osservano più sostituzioni e gap, mentre il tratto C-terminale presenta residui conservati alternati a regioni variabili. Le coordinate sono quelle dell'allineamento, non necessariamente quelle della proteina originale.
