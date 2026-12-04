@@ -1,0 +1,10 @@
+#
+#
+#  Percent Identity  Matrix - created by Clustal2.1 
+#
+#
+
+     1: sp|G5EFT5|HSF1_CAEEL  100.00   27.84   27.72   28.54
+     2: sp|P38529|HSF1_CHICK   27.84  100.00   78.76   77.32
+     3: sp|Q00613|HSF1_HUMAN   27.72   78.76  100.00   89.71
+     4: sp|P38532|HSF1_MOUSE   28.54   77.32   89.71  100.00
