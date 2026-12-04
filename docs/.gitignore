@@ -1,0 +1,23 @@
+# File temporanei e artefatti della compilazione LaTeX
+/build/
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex
+*.synctex.gz
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.xdv
+*.vrb
+*.nav
+*.snm
+*.dvi
+*.ps
+/*.pdf
