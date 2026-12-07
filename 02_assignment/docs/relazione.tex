@@ -15,8 +15,8 @@
 \renewcommand{\arraystretch}{1.13}
 
 % PERSONALIZZARE SOLTANTO QUESTI DUE CAMPI.
-\newcommand{\nomegruppo}{NOME DEL GRUPPO}
-\newcommand{\componenti}{Nome Cognome -- Nome Cognome}
+\newcommand{\nomegruppo}{COAL SYSTEM}
+\newcommand{\componenti}{Alfonso Zappia -- Giovanni Carbone}
 
 % Compilare dalla cartella docs/. Le immagini restano nei risultati originali.
 \newcommand{\img}[2]{%
@@ -53,17 +53,17 @@
 L'allineamento multiplo di sequenze permette di individuare regioni conservate, motivi funzionali e relazioni evolutive tra proteine, ma il risultato dipende dall'algoritmo e dai parametri scelti, per cui conviene confrontare più approcci sugli stessi dati. In questo lavoro analizziamo HSF1 (\textit{Heat Shock Factor 1}), fattore di trascrizione della risposta allo stress da calore, composto da un dominio N-terminale di legame al DNA, regioni di trimerizzazione e un dominio C-terminale di transattivazione. Le specie considerate sono uomo (\textit{Homo sapiens}), topo (\textit{Mus musculus}), pollo (\textit{Gallus gallus}) e il nematode \textit{Caenorhabditis elegans}: tre vertebrati e un invertebrato, per osservare sia la conservazione tra organismi vicini sia le differenze con uno più lontano. Le sequenze, in formato FASTA, provengono da UniProt (entry Swiss-Prot, elencate nella tabella seguente). L'obiettivo è confrontare tre algoritmi (Clustal Omega, ClustalW e MUSCLE) e valutare quali regioni risultano più conservate e quali più variabili.
 
 \begin{center}
-\small
-\begin{tabular}{@{}lllr@{}}
-\toprule
-Specie & Accessione UniProt & Entry & Lunghezza (aa)\\
-\midrule
-\textit{Homo sapiens} & Q00613 & HSF1\_HUMAN & 529\\
-\textit{Mus musculus} & P38532 & HSF1\_MOUSE & 525\\
-\textit{Gallus gallus} & P38529 & HSF1\_CHICK & 491\\
-\textit{Caenorhabditis elegans} & G5EFT5 & HSF1\_CAEEL & 671\\
-\bottomrule
-\end{tabular}
+  \small
+  \begin{tabular}{@{}lllr@{}}
+    \toprule
+    Specie                          & Accessione UniProt & Entry       & Lunghezza (aa) \\
+    \midrule
+    \textit{Homo sapiens}           & Q00613             & HSF1\_HUMAN & 529            \\
+    \textit{Mus musculus}           & P38532             & HSF1\_MOUSE & 525            \\
+    \textit{Gallus gallus}          & P38529             & HSF1\_CHICK & 491            \\
+    \textit{Caenorhabditis elegans} & G5EFT5             & HSF1\_CAEEL & 671            \\
+    \bottomrule
+  \end{tabular}
 \end{center}
 Le quattro sequenze sono raccolte nel file \path{01_uniprot/HSF1_input.fasta}. Lo stesso input non allineato è stato utilizzato per tutti gli algoritmi.
 \section*{Clustal Omega: configurazione di default}
@@ -80,50 +80,50 @@ ClustalW: \job{02_clustal_omega_default/clustalw/job_id.txt}\par}
 \textbf{Punto 6.} Per visualizzare la conservazione lungo la proteina abbiamo caricato l'allineamento FASTA nello strumento Sequence Logo di Galaxy, basato su WebLogo. Nell'immagine PNG ottenuta l'altezza di ogni colonna è espressa in bit e indica quanto la posizione è conservata, mentre l'altezza di ogni lettera è proporzionale alla sua frequenza. Abbiamo mantenuto lo schema cromatico automatico, considerato la sequenza completa e scelto la dimensione Large per rendere leggibili le singole posizioni. Il logo è mostrato nella figura 4.
 
 \begin{center}
-\panel{02_clustal_omega_default/fasta/guide_tree.png}{4.2cm}{Albero guida}
-\hfill
-\panel{02_clustal_omega_default/fasta/phylogenetic_tree.png}{4.2cm}{Albero filogenetico}
-\figlabel{1}{Alberi prodotti dalla prima esecuzione standard; quelli della seconda sono conservati tra gli allegati.}
+  \panel{02_clustal_omega_default/fasta/guide_tree.png}{4.2cm}{Albero guida}
+  \hfill
+  \panel{02_clustal_omega_default/fasta/phylogenetic_tree.png}{4.2cm}{Albero filogenetico}
+  \figlabel{1}{Alberi prodotti dalla prima esecuzione standard; quelli della seconda sono conservati tra gli allegati.}
 \end{center}
 
 \clearpage
 \section*{Punto 7. Clustal Omega: parametri modificati}
 Abbiamo ripetuto la procedura modificando tre parametri: Number of iterations = 3, Maximum guide tree iterations = 0 e Maximum HMM iterations = 3. In questo modo l'allineamento viene rifinito con più cicli e basato su un modello HMM ricalcolato più volte, senza ricostruire l'albero guida a ogni passaggio. Anche in questo caso abbiamo richiesto entrambi i formati di output.
 
-{\footnotesize
-FASTA: \job{03_clustal_omega_modified/hmm3/fasta/job_id.txt}\par
-ClustalW: \job{03_clustal_omega_modified/hmm3/clustalw/job_id.txt}\par}
+  {\footnotesize
+    FASTA: \job{03_clustal_omega_modified/hmm3/fasta/job_id.txt}\par
+    ClustalW: \job{03_clustal_omega_modified/hmm3/clustalw/job_id.txt}\par}
 
-Il nuovo allineamento è lungo 692 colonne, contro le 695 della configurazione standard, e le due esecuzioni (FASTA e ClustalW) della configurazione HMM3 hanno prodotto lo stesso risultato. Abbiamo salvato i file allineati, le matrici di identità, la visualizzazione MView, il nuovo logo e l'albero filogenetico. 
+Il nuovo allineamento è lungo 692 colonne, contro le 695 della configurazione standard, e le due esecuzioni (FASTA e ClustalW) della configurazione HMM3 hanno prodotto lo stesso risultato. Abbiamo salvato i file allineati, le matrici di identità, la visualizzazione MView, il nuovo logo e l'albero filogenetico.
 
 \begin{center}
-\panel{02_clustal_omega_default/fasta/alignment_n_terminal.png}{3.6cm}{Default: regione N-terminale}
-\hfill
-\panel{03_clustal_omega_modified/hmm3/fasta/alignment_n_terminal.png}{3.6cm}{HMM3: regione N-terminale}
-\par\medskip
-\panel{02_clustal_omega_default/clustalw/alignment_conserved.png}{3.8cm}{Default: regione conservata}
-\hfill
-\panel{03_clustal_omega_modified/hmm3/clustalw/alignment_conserved.png}{3.8cm}{HMM3: regione conservata}
-\figlabel{2}{Confronto delle visualizzazioni dell'allineamento prima e dopo la modifica dei parametri.}
-\medskip
-\panel{02_clustal_omega_default/fasta/mview.png}{3.8cm}{MView: default}
-\hfill
-\panel{03_clustal_omega_modified/hmm3/fasta/mview.png}{3.8cm}{MView: HMM3}
-\par\medskip
-\begin{minipage}{0.60\linewidth}\centering
-\img{03_clustal_omega_modified/hmm3/fasta/phylogenetic_tree.png}{4.2cm}\\[-1pt]
-{\footnotesize Albero filogenetico HMM3}
-\end{minipage}
-\figlabel{3}{Visualizzazioni MView e albero filogenetico della configurazione modificata.}
+  \panel{02_clustal_omega_default/fasta/alignment_n_terminal.png}{3.6cm}{Default: regione N-terminale}
+  \hfill
+  \panel{03_clustal_omega_modified/hmm3/fasta/alignment_n_terminal.png}{3.6cm}{HMM3: regione N-terminale}
+  \par\medskip
+  \panel{02_clustal_omega_default/clustalw/alignment_conserved.png}{3.8cm}{Default: regione conservata}
+  \hfill
+  \panel{03_clustal_omega_modified/hmm3/clustalw/alignment_conserved.png}{3.8cm}{HMM3: regione conservata}
+  \figlabel{2}{Confronto delle visualizzazioni dell'allineamento prima e dopo la modifica dei parametri.}
+  \medskip
+  \panel{02_clustal_omega_default/fasta/mview.png}{3.8cm}{MView: default}
+  \hfill
+  \panel{03_clustal_omega_modified/hmm3/fasta/mview.png}{3.8cm}{MView: HMM3}
+  \par\medskip
+  \begin{minipage}{0.60\linewidth}\centering
+    \img{03_clustal_omega_modified/hmm3/fasta/phylogenetic_tree.png}{4.2cm}\\[-1pt]
+    {\footnotesize Albero filogenetico HMM3}
+  \end{minipage}
+  \figlabel{3}{Visualizzazioni MView e albero filogenetico della configurazione modificata.}
 \end{center}
 
 \clearpage
 \section*{Sequence Logo -- punti 6 e 7}
 \begin{center}
-\panel{02_clustal_omega_default/fasta/sequence_logo.png}{19.7cm}{Default (695 colonne)}
-\hfill
-\panel{03_clustal_omega_modified/hmm3/fasta/sequence_logo.png}{19.7cm}{HMM3 (692 colonne)}
-\figlabel{4}{Sequence Logo ottenuti con gli stessi parametri di visualizzazione. L'asse orizzontale indica le colonne dell'allineamento; l'asse verticale rappresenta il contenuto informativo in bit.}
+  \panel{02_clustal_omega_default/fasta/sequence_logo.png}{19.7cm}{Default (695 colonne)}
+  \hfill
+  \panel{03_clustal_omega_modified/hmm3/fasta/sequence_logo.png}{19.7cm}{HMM3 (692 colonne)}
+  \figlabel{4}{Sequence Logo ottenuti con gli stessi parametri di visualizzazione. L'asse orizzontale indica le colonne dell'allineamento; l'asse verticale rappresenta il contenuto informativo in bit.}
 \end{center}
 Dal confronto dei due loghi emerge un andamento molto simile: in entrambi si osserva una regione ampiamente conservata nella prima parte dell'allineamento, seguita da una maggiore eterogeneità nelle regioni successive. La modifica dei parametri non altera quindi il quadro generale della conservazione, ma incide soprattutto sulla disposizione dei gap e su alcune colonne variabili.
 
@@ -134,31 +134,31 @@ Dal confronto dei due loghi emerge un andamento molto simile: in entrambi si oss
 \textbf{Punto 9.} Nel formato CLUSTAL, sotto ogni colonna compare un simbolo che ne riassume il grado di conservazione: \texttt{*} indica identità completa, \texttt{:} sostituzioni fortemente simili e \texttt{.} sostituzioni debolmente simili, secondo le classi di residui definite da CLUSTAL. Uno spazio indica che i residui non appartengono a classi simili, mentre i gap sono indicati da \texttt{-}. Questi simboli trovano riscontro nel logo, come mostrano gli esempi seguenti:
 
 \begin{center}
-\small
-\begin{tabular}{@{}clcl@{}}
-\toprule
-Colonna & Residui (Human, Mouse, Chicken, Worm) & Simbolo & Logo\\
-\midrule
-127 & A, A, A, G & \texttt{.} & A prevalente; G minore\\
-128 & K, K, K, R & \texttt{:} & K prevalente; R minore\\
-145--154 & Motivo RQLNMYGFRK identico & \texttt{*} & Una lettera per colonna\\
-\bottomrule
-\end{tabular}
+  \small
+  \begin{tabular}{@{}clcl@{}}
+    \toprule
+    Colonna  & Residui (Human, Mouse, Chicken, Worm) & Simbolo    & Logo                    \\
+    \midrule
+    127      & A, A, A, G                            & \texttt{.} & A prevalente; G minore  \\
+    128      & K, K, K, R                            & \texttt{:} & K prevalente; R minore  \\
+    145--154 & Motivo RQLNMYGFRK identico            & \texttt{*} & Una lettera per colonna \\
+    \bottomrule
+  \end{tabular}
 \end{center}
 Il confronto va però fatto con cautela: il logo esprime le frequenze dei residui e il contenuto informativo, non le classi di similarità chimica, quindi \texttt{.} e \texttt{:} non corrispondono necessariamente ad altezze diverse.
 
 \textbf{Punto 10.} Dal FASTA allineato abbiamo ricavato la sequenza consenso con lo strumento \emph{Consensus sequence from aligned FASTA}, impostando Amino Acid come tipo di sequenza, il metodo ambiguo, l'esclusione dei gap e l'output del solo consenso. Il risultato contiene 402 X su 671 posizioni (59,91\%), cioè nella maggior parte delle colonne non è emerso un residuo dominante.
 
 \begin{center}
-\panel{04_clustalw/alignment_conserved.png}{5.3cm}{Regione conservata}
-\hfill
-\panel{04_clustalw/alignment_variable.png}{5.3cm}{Regione variabile}
-\figlabel{5}{Screenshot dell'allineamento multiplo ClustalW.}
-\medskip
-\begin{minipage}{0.94\linewidth}\centering
-\img{04_clustalw/consensus.png}{6cm}
-\figlabel{6}{Stringa di consenso ClustalW.}
-\end{minipage}
+  \panel{04_clustalw/alignment_conserved.png}{5.3cm}{Regione conservata}
+  \hfill
+  \panel{04_clustalw/alignment_variable.png}{5.3cm}{Regione variabile}
+  \figlabel{5}{Screenshot dell'allineamento multiplo ClustalW.}
+  \medskip
+  \begin{minipage}{0.94\linewidth}\centering
+    \img{04_clustalw/consensus.png}{6cm}
+    \figlabel{6}{Stringa di consenso ClustalW.}
+  \end{minipage}
 \end{center}
 
 \clearpage
@@ -167,78 +167,78 @@ Abbiamo utilizzato solo MUSCLE, ripetendo le elaborazioni precedenti sullo stess
 Abbiamo poi generato Sequence Logo e consenso con le stesse impostazioni usate per ClustalW, così da rendere i risultati confrontabili. L'allineamento contiene 684 colonne e la stringa consenso presenta 389 X (56,87\%).
 
 \begin{center}
-\newif\ifmusclescreenshot
-\IfFileExists{../05_muscle/alignment_conserved.png}{\musclescreenshottrue}{\musclescreenshotfalse}
-\ifmusclescreenshot
-  \img{05_muscle/alignment_conserved.png}{5cm}\figlabel{7}{Screenshot dell'allineamento MUSCLE.}%
-\else
-  % Se si aggiunge lo screenshot alla cartella 05_muscle, viene incluso automaticamente.
-  \textbf{Estratto dell'allineamento MUSCLE (colonne 121--180)}\par
-  \begin{minipage}{0.98\linewidth}
-  \scriptsize
-\begin{verbatim}
+  \newif\ifmusclescreenshot
+  \IfFileExists{../05_muscle/alignment_conserved.png}{\musclescreenshottrue}{\musclescreenshotfalse}
+  \ifmusclescreenshot
+    \img{05_muscle/alignment_conserved.png}{5cm}\figlabel{7}{Screenshot dell'allineamento MUSCLE.}%
+  \else
+    % Se si aggiunge lo screenshot alla cartella 05_muscle, viene incluso automaticamente.
+    \textbf{Estratto dell'allineamento MUSCLE (colonne 121--180)}\par
+    \begin{minipage}{0.98\linewidth}
+      \scriptsize
+      \begin{verbatim}
 G5EFT5  SDPYLFGRNVLPHFFKHNNMNSMVRQLNMYGFRKMTPLSQGGLTRTESDQDHLEFSHPCF
 P38529  FDQGQFAKEVLPKYFKHNNMASFVRQLNMYGFRKVVHIEQGGLVKPE--KDDTEFQHPYF
 Q00613  FDQGQFAKEVLPKYFKHNNMASFVRQLNMYGFRKVVHIEQGGLVKPE--RDDTEFQHPCF
 P38532  FDQGQFAKEVLPKYFKHNNMASFVRQLNMYGFRKVVHIEQGGLVKPE--RDDTEFQHPCF
 \end{verbatim}
+    \end{minipage}
+    \figlabel{7}{Estratto testuale del FASTA allineato prodotto da MUSCLE; il file completo è allegato.}%
+  \fi
+  \medskip
+  \begin{minipage}{0.95\linewidth}\centering
+    \img{05_muscle/consensus.png}{5.5cm}
+    \figlabel{8}{Stringa di consenso MUSCLE.}
   \end{minipage}
-  \figlabel{7}{Estratto testuale del FASTA allineato prodotto da MUSCLE; il file completo è allegato.}%
-\fi
-\medskip
-\begin{minipage}{0.95\linewidth}\centering
-\img{05_muscle/consensus.png}{5.5cm}
-\figlabel{8}{Stringa di consenso MUSCLE.}
-\end{minipage}
 \end{center}
 
 \section*{Punto 12. Confronto quantitativo}
 Con uno script di controllo abbiamo verificato che, rimuovendo i gap, tutti gli allineamenti restituiscono le sequenze originali di UniProt, per cui le differenze riguardano solo la disposizione dei residui. Abbiamo definito completamente conservata una colonna che contiene lo stesso residuo in tutte e quattro le sequenze, senza gap.
 
 \begin{center}
-\small
-\begin{tabular}{@{}lrrrr@{}}
-\toprule
- & Omega default & Omega HMM3 & ClustalW & MUSCLE\\
-\midrule
-Lunghezza (colonne) & 695 & 692 & 671 & 684\\
-Colonne completamente conservate & 115 & 114 & 116 & \textbf{123}\\
-Percentuale conservate & 16,55\% & 16,47\% & 17,29\% & \textbf{17,98\%}\\
-Colonne con almeno un gap & 234 & 228 & 186 & 215\\
-Gap totali & 564 & 552 & 468 & 520\\
-\bottomrule
-\end{tabular}
+  \small
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+                                     & Omega default & Omega HMM3 & ClustalW & MUSCLE           \\
+    \midrule
+    Lunghezza (colonne)              & 695           & 692        & 671      & 684              \\
+    Colonne completamente conservate & 115           & 114        & 116      & \textbf{123}     \\
+    Percentuale conservate           & 16,55\%       & 16,47\%    & 17,29\%  & \textbf{17,98\%} \\
+    Colonne con almeno un gap        & 234           & 228        & 186      & 215              \\
+    Gap totali                       & 564           & 552        & 468      & 520              \\
+    \bottomrule
+  \end{tabular}
 \end{center}
 MUSCLE produce un allineamento più lungo di 13 colonne rispetto a ClustalW e ottiene 7 colonne completamente conservate in più. Il diverso numero di gap totali dipende anche dalla lunghezza dell'allineamento, dato che i residui originali sono gli stessi.
 
 \begin{center}
-\small
-\begin{tabular}{@{}lrr@{}}
-\toprule
-Stringa consenso & ClustalW & MUSCLE\\
-\midrule
-Lunghezza & 671 & 684\\
-X & 402 (59,91\%) & 389 (56,87\%)\\
-B / J / Z & 4 / 7 / 4 & 4 / 8 / 5\\
-Caratteri non ambigui & 254 & 278\\
-\bottomrule
-\end{tabular}
+  \small
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    Stringa consenso      & ClustalW      & MUSCLE        \\
+    \midrule
+    Lunghezza             & 671           & 684           \\
+    X                     & 402 (59,91\%) & 389 (56,87\%) \\
+    B / J / Z             & 4 / 7 / 4     & 4 / 8 / 5     \\
+    Caratteri non ambigui & 254           & 278           \\
+    \bottomrule
+  \end{tabular}
 \end{center}
 
 \clearpage
 \section*{Punto 12. Confronto visivo e dei consensi}
 \begin{center}
-\panel{04_clustalw/sequence_logo.png}{19.5cm}{ClustalW (671 colonne)}
-\hfill
-\panel{05_muscle/sequence_logo.png}{19.5cm}{MUSCLE (684 colonne)}
-\figlabel{9}{Sequence Logo dei due algoritmi, generati con la stessa configurazione WebLogo.}
+  \panel{04_clustalw/sequence_logo.png}{19.5cm}{ClustalW (671 colonne)}
+  \hfill
+  \panel{05_muscle/sequence_logo.png}{19.5cm}{MUSCLE (684 colonne)}
+  \figlabel{9}{Sequence Logo dei due algoritmi, generati con la stessa configurazione WebLogo.}
 \end{center}
 Dal confronto dei loghi emerge un andamento complessivo simile, ma con una disposizione diversa di residui e gap, soprattutto nelle regioni N-terminale e centrale. Le due stringhe consenso coincidono nelle colonne 90--290 (201 caratteri consecutivi, inclusi quelli ambigui) e il motivo \texttt{RQLNMYGFRK} compare in entrambe nelle posizioni 145--154. MUSCLE presenta una percentuale di X inferiore di 3,04 punti percentuali, ma questo dato, da solo, non dimostra la superiorità biologica del suo allineamento.
 \clearpage
 \section*{Risposte alle domande della traccia}
 
 \subsection*{a) Possiamo dedurre che le sequenze hanno similarità?}
-Sì. Gli allineamenti evidenziano numerose colonne conservate e motivi condivisi, nonostante la variabilità complessiva. La matrice di identità percentuale di Clustal Omega default mostra un'identità dell'89,71\% tra umano e topo, del 78,76\% tra umano e pollo e del 77,32\% tra topo e pollo. Le identità tra \textit{C. elegans} e i tre vertebrati sono più basse (27,72--28,54\%), ma sono comunque presenti regioni proteiche condivise. Il confronto è coerente con una maggiore somiglianza tra le sequenze dei mammiferi.
+Sì. Gli allineamenti evidenziano numerose colonne conservate e motivi condivisi, nonostante la variabilità complessiva. La matrice di identità percentuale di Clustal Omega default mostra un'identità dell'89,71\% tra umano e topo, del 78,76\% tra umano e pollo e del 77,32\% tra topo e pollo. Le identità tra \textit{C. elegans} e i tre vertebrati sono più basse (27,72--28,54\%), ma le regioni proteiche condivise sono comunque presenti. Il confronto è coerente con una maggiore somiglianza tra le sequenze dei mammiferi.
 
 \subsection*{b) Cosa cambia nel passo 7? Cosa influenza maggiormente il risultato finale?}
 L'introduzione delle iterazioni HMM cambia il raffinamento dell'allineamento. La lunghezza passa da 695 a 692 colonne, il numero di colonne con gap da 234 a 228, i gap totali da 564 a 552 e le colonne completamente conservate da 115 a 114. La percentuale di identità umano--topo resta 89,71\%, mentre quelle che coinvolgono \textit{C. elegans} cambiano leggermente.
@@ -254,7 +254,7 @@ Il logo conserva l'informazione sulla distribuzione dei residui per ogni colonna
 I quattro allineamenti confermano l'esistenza di regioni HSF1 conservate e di regioni più variabili, soprattutto in corrispondenza della diversa lunghezza delle proteine. ClustalW è il risultato più compatto; MUSCLE presenta il maggior numero di colonne identiche e meno X nel consenso. Queste metriche descrivono i risultati osservati, ma non permettono di stabilire in assoluto quale algoritmo abbia maggiore accuratezza biologica.
 
 \section*{Risorse utilizzate}
-{\small
-\href{https://www.uniprot.org/}{UniProt}; \href{https://www.ebi.ac.uk/jdispatcher/msa/clustalo}{EMBL-EBI Clustal Omega}; \href{https://usegalaxy.eu/}{Galaxy Europe}; \href{https://www.ebi.ac.uk/jdispatcher/docs/faqs/clustal/}{documentazione simboli CLUSTAL}; \href{https://weblogo.berkeley.edu/manual.html}{manuale WebLogo}; \href{https://www.drive5.com/muscle/manual/options.html}{manuale MUSCLE}.
-\par}
+ {\small
+  \href{https://www.uniprot.org/}{UniProt}; \href{https://www.ebi.ac.uk/jdispatcher/msa/clustalo}{EMBL-EBI Clustal Omega}; \href{https://usegalaxy.eu/}{Galaxy Europe}; \href{https://www.ebi.ac.uk/jdispatcher/docs/faqs/clustal/}{documentazione simboli CLUSTAL}; \href{https://weblogo.berkeley.edu/manual.html}{manuale WebLogo}; \href{https://www.drive5.com/muscle/manual/options.html}{manuale MUSCLE}.
+  \par}
 \end{document}
