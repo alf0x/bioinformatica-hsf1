@@ -1,3 +1,79 @@
 % !TeX root = ../main.tex
-% Slide in burrows.md, ricostruzione di w da bwt(w) = (L,I).
-% \svolgimento
+% Riferimento: burrows.md, «Reversibilità della BWT» e proprietà LF.
+\svolgimento
+
+Sono noti \(L=(r,i,p,a,t,e)\) e \(I=4\).
+La reversibilità della BWT consente di ricostruire \(w\)
+a partire da \(L\) e \(I\).
+
+\textbf{1. Ricostruzione della prima colonna \(F\)}
+
+La prima colonna della bwt-matrix si ottiene ordinando
+lessicograficamente i caratteri di \(L\).
+\[
+    F=(a,e,i,p,r,t).
+\]
+
+\textbf{2. Costruzione della permutazione \(f\)}
+
+Per la proprietà LF, la \(k\)-esima occorrenza di un carattere
+in \(F\) corrisponde alla \(k\)-esima occorrenza dello stesso
+carattere in \(L\). Definiamo \(f(j)\) come l'indice in \(L\)
+dell'occorrenza associata a quella in posizione \(j\) in \(F\).
+In questo caso ogni carattere compare una sola volta.
+\[
+    \begin{array}{c|cc}
+        j          & F(j) & L(j) \\
+        \hline
+        1          & a    & r    \\
+        2          & e    & i    \\
+        3          & i    & p    \\
+        \mathbf{4} & p    & a    \\
+        5          & r    & t    \\
+        6          & t    & e
+    \end{array}
+    \qquad
+    f=\begin{pmatrix}
+        1 & 2 & 3 & 4 & 5 & 6 \\
+        4 & 6 & 2 & 3 & 1 & 5
+    \end{pmatrix}.
+\]
+
+\textbf{3. Ricostruzione della parola}
+
+Scriviamo \(w=a_1a_2\cdots a_6\) e indichiamo con \(j_k\)
+l'indice in \(F\) del carattere \(a_k\).
+La prima lettera è \(a_1=F(I)=F(4)=p\).
+Per ottenere le lettere successive si applica l'algoritmo
+ricorsivo, ponendo
+\[
+    j_1=I,\qquad j_{k+1}=f(j_k),\qquad
+    a_k=F(j_k).
+\]
+Si ottiene la sequenza di indici
+\[
+    4\xrightarrow{f}3\xrightarrow{f}2\xrightarrow{f}
+    6\xrightarrow{f}5\xrightarrow{f}1.
+\]
+Leggendo i caratteri di \(F\) in tale ordine, risulta
+\[
+    w=F(4)F(3)F(2)F(6)F(5)F(1)
+    =\text{pietra}.
+\]
+
+\textbf{4. Verifica del risultato}
+
+Le coniugate di \(\text{pietra}\), ordinate lessicograficamente,
+sono
+\[
+    \begin{gathered}
+        \text{apietr},\quad \text{etrapi},\quad \text{ietrap},\\
+        \text{pietra},\quad \text{rapiet},\quad \text{trapie}.
+    \end{gathered}
+\]
+L'ultima colonna è \((r,i,p,a,t,e)\) e la parola
+\(\text{pietra}\) compare nella quarta riga.
+La BWT coincide quindi con quella assegnata e
+\[
+    \boxed{w=\text{pietra}}.
+\]

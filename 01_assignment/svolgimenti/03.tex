@@ -1,3 +1,53 @@
 % !TeX root = ../main.tex
-% Slide in burrows.md, definizione di bwt(w) = (L,I).
-% \svolgimento
+% Riferimento: burrows.md, definizione di bwt-matrix e di bwt(w).
+\svolgimento
+
+La trasformata di Burrows-Wheeler di una parola \(w\) è la
+coppia \(\mathrm{bwt}(w)=(L,I)\), dove \(L\) è l'ultima
+colonna della \emph{bwt-matrix} e \(I\) è l'indice della
+riga contenente \(w\).
+
+\textbf{1. Costruzione delle coniugate}
+
+La parola \(w=\text{albero}\) ha lunghezza \(6\).
+Otteniamo le sei coniugate mediante rotazioni cicliche
+verso sinistra, spostando ogni volta il primo carattere
+in ultima posizione.
+\[
+    \begin{gathered}
+        \text{albero},\quad \text{lberoa},\quad \text{beroal},\\
+        \text{eroalb},\quad \text{roalbe},\quad \text{oalber}.
+    \end{gathered}
+\]
+
+\textbf{2. Costruzione della bwt-matrix}
+
+Ordinando le coniugate secondo l'ordine lessicografico
+\(a<b<e<l<o<r\), si ottiene
+\[
+    \begin{array}{c|ccccc|c}
+        i          & \multicolumn{5}{c|}{} & L                          \\
+        \hline
+        \mathbf{1} & a                     & l & b & e & r & \mathbf{o} \\
+        2          & b                     & e & r & o & a & \mathbf{l} \\
+        3          & e                     & r & o & a & l & \mathbf{b} \\
+        4          & l                     & b & e & r & o & \mathbf{a} \\
+        5          & o                     & a & l & b & e & \mathbf{r} \\
+        6          & r                     & o & a & l & b & \mathbf{e}
+    \end{array}
+\]
+
+\textbf{3. Determinazione di \(L\) e \(I\)}
+
+Leggendo l'ultima colonna della matrice dall'alto verso il basso,
+si ricava
+\[
+    L=(o,l,b,a,r,e).
+\]
+La parola originale \(\text{albero}\) compare nella prima riga
+della bwt-matrix. Pertanto \(I=1\).
+
+Si conclude che
+\[
+    \boxed{\mathrm{bwt}(w)=((o,l,b,a,r,e),1)}.
+\]

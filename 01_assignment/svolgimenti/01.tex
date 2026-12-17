@@ -1,3 +1,59 @@
 % !TeX root = ../main.tex
-% Slide in grammatiche-context-free.md, «Il linguaggio di una CFG».
-% \svolgimento
+% Riferimento: grammatiche-context-free.md, «Il linguaggio di una CFG».
+\svolgimento
+
+Per definizione, il linguaggio generato da \(G\) è
+\[
+    L(G)=\{w\in T^*\mid S\overset{*}{\underset{G}{\Rightarrow}}w\}.
+\]
+
+\textbf{1. Analisi delle produzioni}
+
+La produzione \(A\to aA\) aggiunge un simbolo \(a\) e mantiene
+la variabile \(A\). Per terminare la derivazione è necessario
+applicare \(A\to a\). Analogamente, \(B\to bB\) aggiunge un
+simbolo \(b\) e \(B\to b\) termina la derivazione.
+Pertanto, per ogni \(n,m\geq 1\), in \(G\) si ha
+\[
+    A\overset{*}{\Rightarrow}a^{n-1}A\Rightarrow a^n,
+    \qquad
+    B\overset{*}{\Rightarrow}b^{m-1}B\Rightarrow b^m.
+\]
+Da \(A\) si ottengono quindi solo parole della forma \(a^n\)
+e da \(B\) solo parole della forma \(b^m\).
+
+Poniamo
+\[
+    L=\{a^n b^m\mid n,m\geq 1\}
+    \cup \{b^m a^n\mid n,m\geq 1\}.
+\]
+
+\textbf{2. Dimostrazione di \(L(G)=L\)}
+
+\emph{Inclusione \(L(G)\subseteq L\).}
+Sia \(w\in L(G)\). La derivazione da \(S\) deve iniziare
+con \(S\to AB\) oppure con \(S\to BA\).
+Nel primo caso \(w=a^n b^m\), nel secondo \(w=b^m a^n\),
+con \(n,m\geq 1\), poiché le produzioni di \(A\) e \(B\)
+generano i rispettivi blocchi senza modificarne l'ordine.
+In entrambi i casi \(w\in L\).
+
+\emph{Inclusione \(L\subseteq L(G)\).}
+Per ogni \(n,m\geq 1\) esistono in \(G\) le derivazioni
+\[
+    \begin{aligned}
+        S & \Rightarrow AB
+        \overset{*}{\Rightarrow}a^n B
+        \overset{*}{\Rightarrow}a^n b^m, \\
+        S & \Rightarrow BA
+        \overset{*}{\Rightarrow}b^m A
+        \overset{*}{\Rightarrow}b^m a^n.
+    \end{aligned}
+\]
+Quindi ogni parola di \(L\) è derivabile da \(S\) e appartiene a \(L(G)\).
+
+Dalle due inclusioni segue che
+\[
+    \boxed{L(G)=\{a^n b^m\mid n,m\geq 1\}
+        \cup \{b^m a^n\mid n,m\geq 1\}}.
+\]

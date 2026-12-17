@@ -1,3 +1,53 @@
 % !TeX root = ../main.tex
-% Slide in combinatoria-delle-parole.md, «Fattorizzazione di Lyndon».
-% \svolgimento
+% Riferimento: combinatoria-delle-parole.md, «Fattorizzazione di Lyndon».
+\svolgimento
+
+Una parola non vuota è di Lyndon se e solo se è strettamente
+minore, rispetto all'ordine lessicografico, di ogni suo suffisso
+proprio non vuoto. Per il teorema di fattorizzazione di Lyndon,
+ogni parola non vuota ammette un'unica fattorizzazione
+\[
+    w=\ell_1\cdots\ell_k,\qquad
+    \ell_1\geq\cdots\geq\ell_k,
+\]
+in cui ogni \(\ell_j\) è una parola di Lyndon.
+Per la proposizione di Duval, il primo fattore è il più lungo
+prefisso di \(w\) che è una parola di Lyndon. Si può quindi
+ripetere il procedimento sulla parola rimanente.
+
+Consideriamo l'ordine lessicografico indotto da
+\(a<f<i<o<s<u\).
+
+\textbf{1. Individuazione del primo fattore}
+
+Il prefisso \(\text{su}\) è una parola di Lyndon, poiché
+\(\text{su}<\text{u}\). Ogni prefisso più lungo inizia con \(s\)
+e contiene un suffisso proprio che comincia con \(f\).
+Poiché \(f<s\), tali prefissi non sono parole di Lyndon.
+Pertanto \(\ell_1=\text{su}\) e la parola rimanente è
+\(\text{ffissoa}\).
+
+\textbf{2. Individuazione del secondo fattore}
+
+Il prefisso \(\text{ffisso}\) è una parola di Lyndon. Infatti
+è strettamente minore di tutti i suoi suffissi propri non vuoti
+\[
+    \text{fisso},\quad \text{isso},\quad
+    \text{sso},\quad \text{so},\quad \text{o}.
+\]
+Nel confronto con \(\text{fisso}\) vale \(f<i\) al secondo
+carattere. Negli altri confronti basta il primo carattere.
+La parola \(\text{ffissoa}\) non è di Lyndon, perché il suo
+suffisso \(\text{a}\) è minore di essa.
+Quindi \(\ell_2=\text{ffisso}\).
+
+\textbf{3. Individuazione del terzo fattore}
+
+Rimane la parola \(\text{a}\), che è di Lyndon poiché non ha
+suffissi propri non vuoti. Dunque \(\ell_3=\text{a}\).
+
+Applicando ripetutamente la proposizione di Duval,
+abbiamo quindi ottenuto la fattorizzazione
+\[
+    \boxed{\mathrm{CFL}(w)=(\text{su},\text{ffisso},\text{a})}.
+\]
