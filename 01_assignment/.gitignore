@@ -1,0 +1,16 @@
+# Output di latexmk
+/build/
+
+# File prodotti dagli editor che compilano nella cartella corrente
+/*.aux
+/*.fdb_latexmk
+/*.fls
+/*.log
+/*.out
+/*.synctex.gz
+/*.toc
+/main.pdf
+/compiti-prima-parte-gruppo-16.pdf
+
+# Dati dei componenti del gruppo, solo in locale
+/autori.tex

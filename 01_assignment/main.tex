@@ -1,0 +1,41 @@
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\IfFileExists{italian.ldf}{\usepackage[italian]{babel}}{\hyphenpenalty=10000}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=26mm,headheight=16pt,headsep=10mm,footskip=12mm]{geometry}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+
+\definecolor{accento}{HTML}{15635F}
+\definecolor{inchiostro}{HTML}{172F42}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily Strumenti Formali per la Bioinformatica}
+\fancyhead[R]{\small\sffamily A.A. 2026/2027}
+\fancyfoot[L]{\small\sffamily Gruppo 16\enspace\textbar\enspace Gruppo Coal System}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+
+\newcommand{\esercizio}[2]{%
+  \section*{\sffamily\large\textcolor{accento}{Esercizio #1}\quad
+            \textcolor{inchiostro}{#2}}}
+\newcommand{\svolgimento}{\par\medskip\textbf{Svolgimento}\par\nobreak}
+
+\begin{document}
+
+{\sffamily\bfseries\LARGE\color{inchiostro}Compiti a casa\par}
+{\sffamily\large Prima parte\enspace\textperiodcentered\enspace
+ Gruppo 16 -- Gruppo Coal System\par}
+\IfFileExists{autori.tex}{\input{autori.tex}\par}{}
+
+\input{traccia.tex}
+
+\end{document}
