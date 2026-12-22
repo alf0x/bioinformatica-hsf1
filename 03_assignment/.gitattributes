@@ -1,0 +1,2 @@
+# Conserva i byte originali UCI, inclusi i terminatori di riga CRLF.
+data/raw/qsar_aquatic_toxicity.csv -text whitespace=cr-at-eol

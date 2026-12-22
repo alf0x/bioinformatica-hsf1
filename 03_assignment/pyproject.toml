@@ -1,0 +1,14 @@
+[project]
+name = "sfb-a21"
+version = "0.1.0"
+description = "Parte 3 · A21 · Associazioni fra descrittori molecolari e tossicità"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "numpy==2.3.5",
+  "pandas==2.2.3",
+  "scipy==1.17.0",
+  "matplotlib==3.10.8",
+]
+
+[tool.uv]
+package = false
