@@ -7,17 +7,13 @@
 
 Abbiamo utilizzato l'intero dataset \emph{QSAR Aquatic Toxicity}
 (UCI 505, licenza CC BY 4.0)~\cite{uci505}. La scheda non indica
-un numero di versione. Identifichiamo la copia acquisita il
-22 dicembre 2026 tramite l'impronta SHA-256 del CSV originale,
-riportata in \texttt{data/README.md} e verificata a ogni caricamento.
+un numero di versione.
 
 Ogni riga rappresenta un composto descritto da otto variabili
 (\texttt{TPSA(Tot)}, \texttt{SAacc}, \texttt{H-050}, \texttt{MLOGP},
 \texttt{RDCHI}, \texttt{GATS1p}, \texttt{nN} e \texttt{C-040})
 e dalla risposta \plc{}. Le 546 righe sono complete, con valori finiti
-e senza duplicati integrali. Abbiamo mantenuto tutte le osservazioni
-nell'analisi principale e la scala originale della risposta.
-
+e senza duplicati integrali.
 \subsection{Confronto tra le correlazioni}
 
 Per ciascuna coppia di variabili $X$ e $Y$ abbiamo calcolato
