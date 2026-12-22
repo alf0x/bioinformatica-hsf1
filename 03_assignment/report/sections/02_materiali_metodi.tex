@@ -1,0 +1,107 @@
+% !TeX root = ../main.tex
+
+\section{Materiali e metodi}
+\label{sec:metodi}
+
+\subsection{Dati e campione}
+
+Abbiamo utilizzato l'intero dataset \emph{QSAR Aquatic Toxicity}
+(UCI 505, licenza CC BY 4.0)~\cite{uci505}. La scheda non indica
+un numero di versione. Identifichiamo la copia acquisita il
+22 dicembre 2026 tramite l'impronta SHA-256 del CSV originale,
+riportata in \texttt{data/README.md} e verificata a ogni caricamento.
+
+Ogni riga rappresenta un composto descritto da otto variabili
+(\texttt{TPSA(Tot)}, \texttt{SAacc}, \texttt{H-050}, \texttt{MLOGP},
+\texttt{RDCHI}, \texttt{GATS1p}, \texttt{nN} e \texttt{C-040})
+e dalla risposta \plc{}. Le 546 righe sono complete, con valori finiti
+e senza duplicati integrali. Abbiamo mantenuto tutte le osservazioni
+nell'analisi principale e la scala originale della risposta.
+
+\subsection{Confronto tra le correlazioni}
+
+Per ciascuna coppia di variabili $X$ e $Y$ abbiamo calcolato
+il coefficiente di Pearson sui valori osservati e quello di
+Spearman sui loro ranghi~\cite{schober2018}. Indicando con $R$
+la trasformazione che assegna ai valori uguali il rango medio,
+otteniamo
+\[
+    r = \frac{\sum_i (x_i-\bar{x})(y_i-\bar{y})}
+    {\sqrt{\sum_i (x_i-\bar{x})^2 \sum_i (y_i-\bar{y})^2}},
+    \qquad
+    \rho = r\bigl(R(X),R(Y)\bigr).
+\]
+
+Abbiamo rappresentato le due matrici $9\times9$ con la stessa
+scala cromatica da $-1$ a $1$. Escludendo la diagonale e contando
+ciascuna coppia una sola volta, abbiamo distinto le 8 associazioni
+con la risposta dalle 28 tra descrittori.
+
+Per ogni coppia abbiamo definito
+\[
+    D = r-\rho, \qquad \Delta = |D|.
+\]
+Il segno di $D$ indica quale coefficiente è numericamente maggiore.
+Abbiamo ordinato ciascun insieme per $\Delta$ decrescente, prima
+di arrotondare e mantenendo l'ordine UCI in caso di parità.
+Per le prime due coppie con la risposta e la prima tra descrittori
+abbiamo affiancato i grafici dei valori originali e dei ranghi.
+Lo scarto orienta la scelta dei grafici e da solo non stabilisce
+la forma della relazione.
+
+\subsection{Valutazione grafica della linearità}
+
+Per ciascun descrittore abbiamo rappresentato i singoli composti,
+la retta ai minimi quadrati stimata su tutte le righe e le medie
+di gruppo. Con al massimo 12 valori distinti abbiamo formato un
+gruppo per livello. Negli altri casi abbiamo usato i decili come
+confini, unendo quelli coincidenti e mantenendo insieme i valori
+uguali. Per ogni gruppo abbiamo riportato il punto
+$(\bar{x}_g,\bar{y}_g)$ e la numerosità $n_g$.
+
+Abbiamo concordato la classificazione dopo aver confrontato le nostre
+valutazioni dei grafici, considerando soprattutto le zone più
+popolate. Distinguiamo tre casi.
+
+\begin{itemize}
+    \item \textbf{Andamento compatibile con una retta.}
+          Le medie seguono una tendenza riconoscibile e prossima alla
+          retta, senza scostamenti sistematici evidenti.
+
+    \item \textbf{Scostamenti sistematici.}
+          Le medie di più gruppi ben rappresentati suggeriscono una
+          curvatura o un cambiamento di direzione.
+
+    \item \textbf{Evidenza insufficiente.}
+          La dispersione, la debolezza del segnale o la scarsità di
+          osservazioni impediscono di distinguere gli andamenti.
+\end{itemize}
+
+Il criterio descrittivo di prevalenza richiede almeno cinque
+relazioni su otto nella prima categoria. La soglia esprime una
+maggioranza semplice e non costituisce un test statistico.
+
+\subsection{Controlli di sensibilità e incertezza}
+
+Sette profili di descrittori si ripetono in 16 righe complessive.
+Il CSV non contiene identificatori chimici che consentano di
+stabilire se a profili uguali corrisponda la stessa molecola.
+Abbiamo quindi ripetuto l'analisi delle otto associazioni con la
+risposta assegnando a ciascuno dei 537 profili distinti la sua
+\plc{} media. Abbiamo confrontato i coefficienti e le posizioni
+in graduatoria con quelli del campione completo.
+
+Per le stesse otto associazioni abbiamo generato 2\,000 campioni
+bootstrap di 546 righe estratte con reinserimento, usando
+\texttt{default\_rng(42)} di NumPy. In ogni replica abbiamo
+ricalcolato $r$, $\rho$ e $D$ sulle stesse righe. Per ciascuna
+quantità abbiamo usato i percentili $2{,}5$ e $97{,}5$ delle
+repliche valide come estremi dell'intervallo al 95\%, registrando
+per ogni coppia le eventuali repliche non definite.
+Il ricampionamento assume che le righe siano indipendenti.
+
+Dopo l'ispezione dei grafici abbiamo svolto un controllo
+esplorativo \emph{post hoc} sulla coppia \texttt{TPSA(Tot)}
+e \texttt{H-050}. Abbiamo ricalcolato i coefficienti escludendo
+solo in questo confronto le due osservazioni con
+$\text{\texttt{H-050}}\geq 16$, per valutarne l'influenza.

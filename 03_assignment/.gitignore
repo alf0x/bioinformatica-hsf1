@@ -13,3 +13,8 @@ report/*.toc
 report/*.synctex.gz
 report/*.fls
 report/*.fdb_latexmk
+
+# File generati da LaTeX e BibTeX
+report/*.bbl
+report/*.blg
+report/main.pdf

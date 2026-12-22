@@ -1,0 +1,112 @@
+% !TeX root = ../main.tex
+
+\section{Discussione}
+\label{sec:discussione}
+
+% --------------------------------------------------
+% 4.1 Valutazione della linearità
+% --------------------------------------------------
+
+\subsection{Una retta descrive la maggioranza delle associazioni?}
+
+La lettura della Figura~\ref{fig:dispersione} suggerisce una
+tendenza approssimativamente lineare per due descrittori su otto.
+Per uno si osservano scostamenti sistematici e per gli altri
+cinque la forma rimane incerta. Con questa classificazione
+mancano quindi evidenze sufficienti per sostenere l'ipotesi
+di prevalenza definita nella Sezione~\ref{sec:metodi}.
+
+\textbf{Andamenti compatibili con una retta.}
+Per \texttt{MLOGP} le medie di gruppo crescono nel complesso
+da $3{,}25$ a $6{,}43$ e si distribuiscono vicino alla retta.
+Resta una notevole variabilità tra composti con valori simili
+del descrittore. Per \texttt{GATS1p} la retta riassume la tendenza
+decrescente con maggiore incertezza. Le medie dei gruppi dal
+settimo al nono sono sopra la retta e quella dell'ultimo scende
+al di sotto. La pendenza locale potrebbe quindi variare.
+
+\textbf{Scostamenti sistematici.}
+Per \texttt{RDCHI} entrambi i coefficienti indicano un'associazione
+positiva. Le medie dei primi due gruppi sono però sotto la retta,
+quelle dei sei successivi sopra e quelle degli ultimi due di nuovo
+sotto. Ciascun gruppo contiene da 52 a 57 composti. La successione
+degli scarti suggerisce che una sola pendenza descriva solo in
+parte l'andamento medio. La forma precisa resta da stabilire.
+
+\textbf{Evidenza insufficiente.}
+Per \texttt{TPSA(Tot)} le medie oscillano attorno a una retta quasi
+orizzontale. Per \texttt{SAacc} si osserva una debole associazione
+negativa, ma le medie risalgono in una zona intermedia prima di
+diminuire nei gruppi finali. Per \texttt{nN} i livelli più frequenti
+mostrano ampie sovrapposizioni e pochi composti rappresentano la
+coda destra.
+
+Per \texttt{H-050} la media diminuisce ai livelli da 0 a 3, con un
+calo particolarmente marcato tra 0 e 1. Ai livelli successivi la
+scarsità di osservazioni rende incerto il proseguimento della
+tendenza. Per \texttt{C-040} il passaggio dal livello 0 al livello 1
+e quello da 1 a 2 mostrano variazioni di segno opposto. Oltre il
+livello 2 restano appena sei composti, troppo pochi per delineare
+il seguito della curva.
+
+Anche contando \texttt{RDCHI} e \texttt{H-050} tra i casi favorevoli,
+si arriverebbe a quattro su otto, ancora al di sotto della soglia
+di cinque. Questa lettura alternativa mostra quanto incida il
+giudizio sui due casi dubbi.
+
+% --------------------------------------------------
+% 4.2 Interpretazione delle correlazioni
+% --------------------------------------------------
+
+\subsection{Interpretazione degli scarti tra Pearson e Spearman}
+
+Il confronto tra \texttt{C-040} e \texttt{MLOGP} chiarisce perché
+lo scarto tra i coefficienti vada interpretato insieme ai grafici.
+Per \texttt{C-040}, che presenta il maggiore $\Delta$ con la risposta,
+i 412 zeri ricevono tutti lo stesso rango. I ranghi modificano le
+distanze tra i livelli e mantengono i pareggi. Entrambi i coefficienti
+restano vicini a zero. Per \texttt{MLOGP}, invece, la differenza
+$D$ ha un intervallo bootstrap interamente negativo, pur in presenza
+di medie vicine alla retta. Gli intervalli della
+Figura~\ref{fig:bootstrap} quantificano l'incertezza sulle
+correlazioni e sulla loro differenza. La linearità richiede una
+valutazione distinta~\cite{schober2018}.
+
+Per la coppia \texttt{TPSA(Tot)} e \texttt{H-050}, le due osservazioni
+all'estremità superiore di entrambi gli assi contribuiscono allo
+scarto tra i coefficienti (Figura~\ref{fig:coppie}). La diminuzione
+di $r$ supera quella di $\rho$ quando le escludiamo
+(Tabella~\ref{tab:estremi}). Il divario residuo suggerisce che i
+due punti spieghino solo parte della differenza. Questo controllo
+esplorativo riguarda due descrittori e non entra nel conteggio
+delle otto associazioni con la risposta.
+
+% --------------------------------------------------
+% 4.3 Limiti dello studio
+% --------------------------------------------------
+
+\subsection{Limiti e generalizzabilità}
+
+Le variazioni contenute dopo l'aggregazione dei profili
+(Tabella~\ref{tab:profili}) suggeriscono che il peso delle righe
+ripetute incida poco sulle stime. Composti strutturalmente simili
+potrebbero comunque avere profili distinti. Eventuali dipendenze
+tra le righe potrebbero rendere troppo stretti gli intervalli
+bootstrap. Gli intervalli al 95\% si riferiscono a ciascun confronto
+separatamente.
+
+La valutazione grafica dipende dalla suddivisione in gruppi e dal
+giudizio degli osservatori. Un segnale debole può lasciare
+indistinguibili una retta quasi orizzontale e una curva poco
+pronunciata. Inoltre, la forte correlazione tra \texttt{TPSA(Tot)}
+e \texttt{SAacc} mostra che alcuni descrittori variano insieme.
+Altre proprietà molecolari correlate possono quindi contribuire
+alle associazioni osservate.
+
+Gli otto descrittori erano stati selezionati per un modello
+predittivo multivariato~\cite{cassotti2014}. L'analisi marginale
+non misura il contributo di ciascuno a parità degli altri e non
+consente inferenze causali. I risultati riguardano i composti
+esaminati, la risposta a 48 ore in \specie{} e la scala logaritmica
+della \plc{}. L'estensione ad altre specie, durate di esposizione
+o scale di misura richiederebbe ulteriori verifiche.

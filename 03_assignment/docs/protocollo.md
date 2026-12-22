@@ -138,3 +138,4 @@ acuta a 48 ore nei confronti di Daphnia magna.
 | 22/12/2026 | Generazione delle visualizzazioni | Quattro figure |
 | 22/12/2026 | Analisi esplorativa post hoc | Completata |
 | 22/12/2026 | Esecuzione di make all | 15 test superati e 16 file di risultato |
+| 22/12/2026 | Classificazione concordata dai due autori. A = MLOGP, GATS1p. B = RDCHI. C = TPSA(Tot), SAacc, H-050, nN, C-040. | Valutazione congiunta delle associazioni. Due casi favorevoli su otto, inferiori alla soglia di cinque. |

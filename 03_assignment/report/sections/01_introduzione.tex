@@ -1,0 +1,44 @@
+% !TeX root = ../main.tex
+
+\section{Introduzione}
+\label{sec:introduzione}
+
+I modelli QSAR (\emph{Quantitative Structure--Activity Relationships})
+usano proprietà misurabili o calcolabili delle molecole per stimarne
+l'attività biologica. Cassotti e collaboratori hanno studiato 546
+composti organici e selezionato otto descrittori molecolari per
+prevederne la tossicità acuta per il crostaceo d'acqua dolce
+\specie{} con un modello basato sui vicini più
+prossimi~\cite{cassotti2014}.
+
+Il dataset \emph{QSAR Aquatic Toxicity} di UCI riporta per ciascun
+composto gli otto descrittori e la concentrazione letale mediana
+($\mathrm{LC}_{50}$) a 48 ore, ossia la concentrazione alla quale
+muore il 50\% degli organismi esposti~\cite{uci505}.
+Nel dataset la risposta è già espressa come logaritmo decimale
+negativo del valore della $\mathrm{LC}_{50}$ in mol/L.
+Un aumento di un'unità di \plc{} corrisponde quindi a una
+concentrazione letale mediana dieci volte più bassa.
+
+Un descrittore utile in un modello che combina più variabili può
+mostrare un'associazione debole con la tossicità quando lo si considera
+singolarmente. Esaminiamo quindi le otto relazioni marginali con la
+\plc{} per rispondere alla domanda della traccia A21.
+
+\begin{quote}
+    \itshape
+    La relazione tra descrittori e target di tossicità
+    è prevalentemente lineare?
+\end{quote}
+
+L'ipotesi di lavoro è che, per almeno cinque degli otto descrittori,
+una retta rappresenti adeguatamente l'andamento medio della \plc{}
+nell'intervallo osservato. Confrontiamo il coefficiente di Pearson,
+che misura l'associazione lineare, con quello di Spearman, che misura
+l'associazione monotona attraverso i ranghi~\cite{schober2018}.
+
+Due coefficienti vicini a zero possono anche nascondere una relazione
+a U. Per questo esaminiamo i diagrammi di dispersione di tutte le
+otto coppie e approfondiamo quelle con gli scarti maggiori.
+Analizziamo inoltre le correlazioni tra i descrittori per individuare
+quali proprietà molecolari tendono a variare insieme.

@@ -1,0 +1,266 @@
+% !TeX root = ../main.tex
+
+\clearpage
+\section{Risultati}
+\label{sec:risultati}
+
+% --------------------------------------------------
+% Configurazione delle tabelle importate dai CSV
+% --------------------------------------------------
+
+\begingroup
+
+\pgfplotstableset{
+    col sep=comma,
+    fixed,
+    fixed zerofill,
+    precision=4,
+    use comma,
+    columns/x/.style={
+            string type,
+            column type=l,
+            column name=Descrittore
+        },
+    columns/pearson/.style={
+            column name={$r$}
+        },
+    columns/spearman/.style={
+            column name={$\rho$}
+        },
+    columns/delta/.style={
+            column name={$\Delta$}
+        },
+    every head row/.style={
+            before row=\toprule,
+            after row=\midrule
+        },
+    every last row/.style={
+            after row=\bottomrule
+        }
+}
+
+% --------------------------------------------------
+% 3.1 Correlazioni
+% --------------------------------------------------
+
+\subsection{Correlazioni nel campione completo}
+
+Nei 546 composti la \plc{} varia da $0{,}122$ a $10{,}047$,
+con mediana $4{,}516$. Tra i descrittori, la coppia
+\texttt{TPSA(Tot)} e \texttt{SAacc} presenta la correlazione
+positiva più elevata con entrambi i metodi
+($r=0{,}860$, $\rho=0{,}822$).
+
+\begin{figure}[!ht]
+    \centering
+
+    \includegraphics[
+        width=\linewidth
+    ]{correlation_heatmaps.pdf}
+
+    \caption{Matrici di Pearson e Spearman sulla stessa scala.
+        Il riquadro evidenzia le associazioni con la \plc{}.
+        Il blu indica valori positivi e il rosso valori negativi.}
+
+    \label{fig:matrici}
+\end{figure}
+
+\begin{table}[!ht]
+    \centering
+
+    \caption{Associazioni con la \plc{} ordinate per scarto assoluto
+        decrescente. I valori sono arrotondati dopo il calcolo di $\Delta$.}
+
+    \label{tab:target}
+
+    \small
+    \medskip
+    \setlength{\tabcolsep}{12pt}
+
+    \pgfplotstabletypeset[
+        columns={x,pearson,spearman,delta}
+    ]{../results/tables/target_pairs.csv}
+
+\end{table}
+
+Come mostra la Tabella~\ref{tab:target}, \texttt{MLOGP} ha
+l'associazione positiva più forte con la risposta e \texttt{GATS1p}
+quella negativa più forte. Lo scarto maggiore si osserva invece
+per \texttt{C-040}, con due coefficienti di segno opposto e
+prossimi a zero.
+
+% --------------------------------------------------
+% 3.2 Forma delle associazioni
+% --------------------------------------------------
+
+\clearpage
+
+\subsection{Forma delle associazioni con la risposta}
+
+Per \texttt{MLOGP} le medie di gruppo seguono da vicino la retta
+nella zona centrale. Per \texttt{RDCHI} la tendenza crescente
+è meno regolare. Per \texttt{GATS1p} il calo è particolarmente
+marcato nell'ultimo gruppo.
+
+\begin{figure}[!ht]
+    \centering
+
+    \includegraphics[
+        width=\linewidth,
+        height=0.735\textheight,
+        keepaspectratio
+    ]{scatterplots.pdf}
+
+    \caption{Relazioni marginali con la \plc{}. Ogni punto rappresenta
+        un composto. I rombi indicano le medie e la linea la retta ai
+        minimi quadrati. Le numerosità seguono i gruppi da sinistra a destra.}
+
+    \label{fig:dispersione}
+\end{figure}
+
+Per \texttt{TPSA(Tot)} e \texttt{SAacc} le medie oscillano senza
+una progressione regolare. Per \texttt{nN} i livelli da 0 a 2
+raccolgono 481 composti su 546. Oltre il livello 5 restano
+soltanto sette osservazioni.
+
+% --------------------------------------------------
+% 3.3 Coppie con maggiore differenza
+% --------------------------------------------------
+
+\clearpage
+
+\subsection{Coppie con il maggiore scarto tra i coefficienti}
+
+Per \texttt{C-040} il valore zero ricorre in 412 composti su 546.
+Le medie della \plc{} ai livelli 0, 1 e 2 passano da $4{,}69$
+a $4{,}20$ e poi a $5{,}58$. Per \texttt{H-050} diminuiscono
+invece da $5{,}02$ a $3{,}80$ tra i livelli 0 e 3, che insieme
+comprendono 516 composti.
+
+\begin{figure}[!ht]
+    \centering
+
+    \includegraphics[
+        width=\linewidth,
+        height=0.56\textheight,
+        keepaspectratio
+    ]{top_pairs.pdf}
+
+    \caption{Coppie selezionate per $\Delta$ decrescente. A sinistra
+        sono riportati i valori originali, a destra i ranghi. I valori
+        ripetuti condividono il rango medio e formano bande distinte.}
+
+    \label{fig:coppie}
+\end{figure}
+
+\begin{table}[!ht]
+    \centering
+
+    \caption{Controllo \emph{post hoc} su \texttt{TPSA(Tot)} e
+        \texttt{H-050}. La seconda riga esclude i due composti con
+        \texttt{H-050} pari a 16 e 18.}
+
+    \label{tab:estremi}
+
+    \small
+    \medskip
+    \setlength{\tabcolsep}{12pt}
+
+    \pgfplotstabletypeset[
+        columns={n,pearson,spearman,delta},
+        columns/n/.style={
+                string type,
+                column name={$n$}
+            }
+    ]{../results/tables/posthoc_extremes.csv}
+
+\end{table}
+
+Nel campione ridotto $r$ diminuisce di $0{,}0767$ e $\rho$
+di $0{,}0065$. Lo scarto assoluto si riduce del $36{,}2\%$
+rispetto al campione completo e rimane pari a $0{,}1236$.
+
+% --------------------------------------------------
+% 3.4 Bootstrap e sensibilità
+% --------------------------------------------------
+
+\clearpage
+
+\subsection{Incertezza e sensibilità ai profili ripetuti}
+
+Tutte le 2\,000 repliche bootstrap sono risultate valide per
+ciascuna delle otto coppie. Gli intervalli al 95\% per $D=r-\rho$
+escludono lo zero per \texttt{C-040} e \texttt{H-050} in direzione
+positiva e per \texttt{MLOGP} in direzione negativa.
+
+\begin{figure}[!ht]
+    \centering
+
+    \includegraphics[
+        width=\linewidth
+    ]{confidence_intervals.pdf}
+
+    \caption{Stime sul campione completo e intervalli bootstrap
+        percentili al 95\%. Il pannello A riporta i singoli coefficienti
+        e il pannello B la differenza calcolata in ogni replica.
+        Le due scale orizzontali sono diverse.}
+
+    \label{fig:bootstrap}
+\end{figure}
+
+Per \texttt{C-040} entrambi gli intervalli dei singoli coefficienti
+includono lo zero. L'intervallo della loro differenza va invece
+da $0{,}0419$ a $0{,}1271$. Il calcolo di $D$ entro ciascuna
+replica tiene conto della dipendenza tra le due stime.
+
+\begin{table}[!ht]
+    \centering
+
+    \caption{Posizione in graduatoria per $\Delta$ sulle 546 righe
+        e sui 537 profili. Le ultime due colonne riportano le variazioni
+        assolute dei coefficienti dopo l'aggregazione.}
+
+    \label{tab:profili}
+
+    \small
+    \medskip
+    \setlength{\tabcolsep}{9pt}
+
+    \pgfplotstabletypeset[
+        columns={
+                descriptor,
+                rank_full,
+                rank_profiles,
+                abs_change_pearson,
+                abs_change_spearman
+            },
+        columns/descriptor/.style={
+                string type,
+                column type=l,
+                column name=Descrittore
+            },
+        columns/rank_full/.style={
+                string type,
+                column name=546 righe
+            },
+        columns/rank_profiles/.style={
+                string type,
+                column name=537 profili
+            },
+        columns/abs_change_pearson/.style={
+                column name={Var. di $r$}
+            },
+        columns/abs_change_spearman/.style={
+                column name={Var. di $\rho$}
+            }
+    ]{../results/tables/sensitivity.csv}
+
+\end{table}
+
+Dopo l'aggregazione, tutte le variazioni assolute sono inferiori
+a $0{,}01$. Solo \texttt{MLOGP} e \texttt{RDCHI} si scambiano
+di posizione. Le prime due coppie restano invariate.
+
+\clearpage
+
+\endgroup
