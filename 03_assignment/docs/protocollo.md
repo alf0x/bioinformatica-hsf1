@@ -1,70 +1,140 @@
-# Protocollo sperimentale A21
+# A21 — Roadmap condivisa
 
-**Data di definizione:** 22 dicembre 2026
+**Strumenti Formali per la Bioinformatica — Parte 3**
 
-**Stato:** Protocollo definito prima del calcolo delle correlazioni.
+Ultimo aggiornamento 22 dicembre 2026.
 
-Le decisioni metodologiche descritte nel presente documento sono
-state stabilite dopo una preliminare verifica strutturale del dataset
-e prima dell'analisi delle associazioni tra le variabili.
+## Obiettivo
 
-Eventuali modifiche successive saranno documentate nel registro
-delle decisioni, specificandone data e motivazione.
-## Domanda e ipotesi
+Studiare la natura delle associazioni tra gli otto descrittori
+molecolari del dataset QSAR Aquatic Toxicity e la tossicità
+acuta a 48 ore nei confronti di Daphnia magna.
 
-La relazione tra descrittori e target di tossicità è prevalentemente lineare? Valutiamo separatamente le otto relazioni marginali con pLC₅₀ sul campione completo. L'ipotesi di lavoro è che, nella maggioranza di queste otto relazioni, una retta descriva adeguatamente l'andamento medio osservabile. Un andamento debole o incerto va dichiarato tale. Il disegno non valuta un modello multivariato e non prevede addestramento o selezione di feature.
+## Stato di avanzamento
 
-## Analisi richiesta
-
-1. Calcolare su tutte le righe le matrici 9 × 9 di Pearson (r) e Spearman (ρ, ranghi medi per i pari merito). Controllare simmetria, diagonale e intervallo [−1, 1].
-2. Considerare una sola volta ogni coppia senza diagonale. Mantenere separati i gruppi di 8 coppie descrittore–target e 28 coppie fra descrittori. Riportare nomi, numerosità, r, ρ e Δ = |r − ρ|. Ordinare ogni gruppo per Δ decrescente a precisione piena, a parità usare l'ordine delle colonne UCI.
-3. Affiancare le due heatmap con la stessa scala cromatica centrata su zero. Disegnare una panoramica degli otto grafici contro il target. Approfondire i primi due scarti rispetto al target e il primo tra descrittori.
-4. Per ciascuna delle otto relazioni osservare la nuvola, la retta ai minimi quadrati e le medie di pLC₅₀ per intervallo, indicando la numerosità. Per oltre 12 valori distinti usare dieci gruppi quantili, unendo i bordi coincidenti e tenendo insieme i pari merito. Per variabili con al massimo 12 valori usare i singoli livelli. Mostrare con trasparenza i punti sovrapposti. Segnalare code poco popolate, outlier e possibili gruppi.
-5. Classificare ciascuna delle otto associazioni descrittore-target
-   secondo tre categorie:
-
-   - **A — Approssimativamente lineare:** presenza di una tendenza
-     osservabile, adeguatamente rappresentata dalla retta di
-     regressione, senza evidenti scostamenti sistematici.
-
-   - **B — Evidenza di non linearità:** presenza di curvature,
-     saturazioni, inversioni o altri scostamenti sistematici
-     rispetto alla retta di regressione.
-
-   - **C — Evidenza insufficiente:** associazione debole, elevata
-     dispersione o insufficiente numerosità in alcune regioni
-     che impediscono una classificazione attendibile.
-
-   I due autori effettueranno inizialmente una valutazione
-   indipendente dei grafici, motivando le rispettive classificazioni.
-   Eventuali divergenze saranno discusse e documentate.
-   In assenza di accordo, la relazione sarà classificata come C.
-
-   Si parlerà di prevalenza degli andamenti approssimativamente
-   lineari qualora almeno cinque delle otto associazioni rientrino
-   nella categoria A. Analogamente, almeno cinque associazioni
-   nella categoria B indicheranno una prevalenza di andamenti
-   non lineari. Negli altri casi si dichiarerà che non è possibile
-   stabilire una prevalenza.
-
-   Tale criterio costituisce una convenzione descrittiva adottata
-   per il presente studio e non rappresenta un test statistico
-   formale di linearità.
-
-## Analisi di sensibilità e stima dell'incertezza
-
-- **Controllo di sensibilità** · Ripetere le otto correlazioni aggregando le righe con identici otto descrittori e usando la media di pLC₅₀ per profilo. Confrontare coefficienti e graduatoria ottenuti sui 537 profili con quelli sulle 546 righe. Cambiano i pesi e la dispersione entro profilo. L'analisi principale resta sul campione completo.
-- **Incertezza** · Per le otto coppie con il target usare 2.000 campioni bootstrap con reinserimento, ricampionando intere righe con gli stessi indici per r e ρ. Usare NumPy `default_rng(42)`. Riportare intervalli percentili al 95% per r, ρ e la differenza con segno r − ρ. Documentare repliche non definite per variabili costanti. Discutere il limite dell'ipotesi di indipendenza delle righe.
-- **Interpretazione** · Δ è un criterio per scegliere i grafici. Uno scarto grande può riflettere estremi o valori ripetuti. Uno scarto piccolo può comparire anche con una relazione a U o con segnale trascurabile. Non dedurre linearità o causalità dai soli coefficienti. Non estendere i risultati ad altre specie, tempi di esposizione o scale di risposta senza ulteriori dati.
-
-## Registro delle decisioni
-
-| Data | Decisione | Motivo |
+| Fase | Attività | Stato |
 |---|---|---|
-| 22/12/2026 | Campione integrale, nessuna nuova trasformazione del target | Traccia A21 e scala documentata da UCI |
-| 22/12/2026 | Proposto confronto per profilo come controllo | 16 righe condividono un profilo con almeno un'altra riga |
-| 22/12/2026 | Confermato controllo mediante aggregazione dei profili | Valutare la sensibilità delle correlazioni ai profili ripetuti |
-| 22/12/2026 | Bootstrap con 2000 repliche e seed 42 | Quantificare l'incertezza delle stime |
-| 22/12/2026 | Selezione delle tre associazioni con maggiore differenza nei rispettivi gruppi | Approfondimento grafico secondo un criterio prestabilito |
-| 22/12/2026 | Classificazione grafica indipendente in tre categorie | Rendere trasparente la valutazione della linearità |
-| 22/12/2026 | Soglia descrittiva di cinque associazioni su otto | Definire operativamente il concetto di prevalenza |
+| M0 | Acquisizione traccia e preparazione ambiente | Completata |
+| M1 | Integrazione nel repository | Replica secondo PC da confermare |
+| M2 | Protocollo sperimentale | Definito |
+| M3 | Studio della letteratura | Due lavori esaminati |
+| M4 | Analisi statistica | Completata |
+| M5 | Sensibilità e bootstrap | Completata |
+| M6 | Visualizzazioni | Completata |
+| M7 | Relazione scientifica | Da svolgere |
+| M8 | Riproducibilità e revisione finale | In corso |
+| M9 | Consegna | Da svolgere |
+
+## Attività completate
+
+### M0 — Preparazione
+
+- [x] Acquisizione della traccia A21.
+- [x] Configurazione di Python 3.12 e uv.
+- [x] Definizione delle dipendenze e del lockfile.
+- [x] Acquisizione del dataset ufficiale.
+- [x] Verifica dell'integrità mediante SHA-256.
+
+### M1 — Integrazione
+
+- [x] Organizzazione delle directory.
+- [x] Configurazione del repository.
+- [x] Verifica locale dell'ambiente.
+- [ ] Conferma della replica sul secondo computer.
+
+### M2 — Protocollo sperimentale
+
+- [x] Definizione della domanda di ricerca.
+- [x] Definizione dell'ipotesi di lavoro.
+- [x] Definizione della differenza assoluta tra coefficienti.
+- [x] Definizione del controllo di sensibilità.
+- [x] Definizione dei parametri bootstrap.
+- [x] Definizione dei criteri di classificazione grafica.
+
+### M3 — Letteratura scientifica
+
+- [x] Studio di Cassotti et al. (2014).
+- [x] Studio di Schober et al. (2018).
+- [x] Identificazione dei limiti del dataset.
+- [x] Identificazione delle motivazioni metodologiche.
+- [ ] Eventuale verifica del testo integrale dell'erratum.
+
+### M4 — Analisi statistica
+
+- [x] Statistiche descrittive.
+- [x] Matrice di Pearson.
+- [x] Matrice di Spearman.
+- [x] Confronto delle 36 associazioni.
+- [x] Ordinamento delle differenze.
+- [x] Verifica dei coefficienti mediante SciPy.
+
+### M5 — Controlli statistici
+
+- [x] Analisi di sensibilità sui 537 profili distinti.
+- [x] Bootstrap appaiato con 2000 repliche.
+- [x] Intervalli di confidenza al 95%.
+- [x] Verifica della riproducibilità.
+- [x] Controllo esplorativo post hoc delle osservazioni estreme.
+
+### M6 — Visualizzazioni
+
+- [x] Heatmap comparative.
+- [x] Scatter plot degli otto descrittori.
+- [x] Confronto tra valori originali e ranghi medi.
+- [x] Grafici degli intervalli bootstrap.
+- [x] Esportazione PDF e PNG.
+- [ ] Classificazione indipendente delle otto associazioni.
+- [ ] Confronto delle classificazioni dei due autori.
+
+## Attività rimanenti
+
+### M7 — Relazione scientifica
+
+- [ ] Definizione della struttura LaTeX.
+- [ ] Abstract.
+- [ ] Introduzione e contesto scientifico.
+- [ ] Descrizione del dataset.
+- [ ] Materiali e metodi.
+- [ ] Risultati quantitativi.
+- [ ] Inserimento e commento delle figure.
+- [ ] Discussione.
+- [ ] Limiti e generalizzabilità.
+- [ ] Conclusioni.
+- [ ] Bibliografia.
+- [ ] Verifica del vincolo di 5–12 pagine.
+
+### M8 — Riproducibilità
+
+- [x] Automazione mediante Makefile.
+- [x] Implementazione di src/main.py.
+- [x] Esecuzione completa della pipeline locale.
+- [x] Superamento dei 15 test automatici.
+- [x] Generazione degli 8 CSV.
+- [x] Generazione delle 4 figure PDF e delle 4 figure PNG.
+- [ ] Verifica finale del README.
+- [ ] Esecuzione da un clone pulito.
+- [ ] Confronto dei risultati con la relazione.
+- [ ] Verifica dell'accessibilità del repository.
+
+### M9 — Consegna
+
+- [ ] Revisione congiunta della relazione.
+- [ ] Verifica della versione finale del repository.
+- [ ] Generazione del PDF definitivo.
+- [ ] Preparazione della comunicazione ai docenti.
+- [ ] Invio della relazione e del repository.
+- [ ] Registrazione del commit consegnato.
+
+## Registro delle attività
+
+| Data | Attività | Esito |
+|---|---|---|
+| 22/12/2026 | Configurazione ambiente e acquisizione dati | Completata |
+| 22/12/2026 | Studio del dataset e definizione del protocollo | Completata |
+| 22/12/2026 | Analisi della letteratura | Due articoli esaminati |
+| 22/12/2026 | Calcolo delle correlazioni | 36 coppie analizzate |
+| 22/12/2026 | Analisi di sensibilità | 537 profili distinti |
+| 22/12/2026 | Bootstrap | 2000 repliche valide per descrittore |
+| 22/12/2026 | Generazione delle visualizzazioni | Quattro figure |
+| 22/12/2026 | Analisi esplorativa post hoc | Completata |
+| 22/12/2026 | Esecuzione di make all | 15 test superati e 16 file di risultato |
